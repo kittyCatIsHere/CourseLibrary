@@ -490,3 +490,5 @@ $RECYCLE.BIN/
 # IDE files
 .idea/
 .vscode/
+
+/main.cpp
