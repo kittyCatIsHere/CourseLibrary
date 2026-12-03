@@ -1,0 +1,110 @@
+@model CourseLibrary.Web.Models.Book
+
+@{
+    ViewData["Title"] = "Book Details";
+}
+
+<h1>Book Details</h1>
+
+<div class="card mb-4">
+
+    <div class="card-header">
+        <h4 class="mb-0">@Model.Title</h4>
+    </div>
+
+    <div class="card-body">
+
+        <dl class="row">
+
+            <dt class="col-sm-3">Title</dt>
+            <dd class="col-sm-9">@Model.Title</dd>
+
+            <dt class="col-sm-3">ISBN</dt>
+            <dd class="col-sm-9">@Model.Isbn</dd>
+
+            <dt class="col-sm-3">Published Year</dt>
+            <dd class="col-sm-9">
+                @Model.PublishedYear
+            </dd>
+
+            <dt class="col-sm-3">Author</dt>
+            <dd class="col-sm-9">
+                @Model.Author.FirstName
+                @Model.Author.LastName
+            </dd>
+
+        </dl>
+
+        <a asp-controller="Borrowings"
+           asp-action="Create"
+           asp-route-bookId="@Model.Id"
+           class="btn btn-success">
+            Add Borrowing
+        </a>
+
+    </div>
+</div>
+
+<h2>Borrowing History</h2>
+
+@if (!Model.Borrowings.Any())
+{
+    <div class="alert alert-info">
+        No borrowings recorded for this book.
+    </div>
+}
+else
+{
+    <table class="table table-striped">
+
+        <thead class="table-dark">
+            <tr>
+                <th>Borrower</th>
+                <th>Borrowed At (UTC)</th>
+                <th>Returned At (UTC)</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            @foreach (var borrowing in Model.Borrowings)
+            {
+                <tr>
+
+                    <td>@borrowing.BorrowerName</td>
+
+                    <td>
+                        @borrowing.BorrowedAt.ToString("yyyy-MM-dd HH:mm")
+                    </td>
+
+                    <td>
+                        @(borrowing.ReturnedAt?.ToString("yyyy-MM-dd HH:mm")
+                          ?? "Not returned")
+                    </td>
+
+                    <td>
+                        @if (borrowing.ReturnedAt.HasValue)
+                        {
+                            <span class="badge bg-success">
+                                Returned
+                            </span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-warning text-dark">
+                                Borrowed
+                            </span>
+                        }
+                    </td>
+
+                </tr>
+            }
+
+        </tbody>
+    </table>
+}
+
+<a asp-action="Index" class="btn btn-secondary">
+    Back to Books
+</a>

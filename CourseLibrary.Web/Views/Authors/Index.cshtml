@@ -1,0 +1,50 @@
+@model IEnumerable<CourseLibrary.Web.Models.Author>
+
+@{
+    ViewData["Title"] = "Authors";
+}
+
+<h1 class="mb-4">Authors</h1>
+
+<table class="table table-striped table-hover">
+
+    <thead class="table-dark">
+        <tr>
+            <th>First Name</th>
+            <th>Last Name</th>
+            <th>Number of Books</th>
+            <th>Books</th>
+        </tr>
+    </thead>
+
+    <tbody>
+
+        @foreach (var author in Model)
+        {
+            <tr>
+
+                <td>@author.FirstName</td>
+
+                <td>@author.LastName</td>
+
+                <td>@author.Books.Count</td>
+
+                <td>
+                    @foreach (var book in author.Books)
+                    {
+                        <div>
+                            <a asp-controller="Books"
+                               asp-action="Details"
+                               asp-route-id="@book.Id">
+                                @book.Title
+                            </a>
+                        </div>
+                    }
+                </td>
+
+            </tr>
+        }
+
+    </tbody>
+
+</table>

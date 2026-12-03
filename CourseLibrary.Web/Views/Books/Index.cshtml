@@ -1,0 +1,53 @@
+@model IEnumerable<CourseLibrary.Web.Models.Book>
+
+@{
+    ViewData["Title"] = "Books";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1>Library Books</h1>
+
+    <a asp-action="Create" class="btn btn-primary">
+        Add Book
+    </a>
+</div>
+
+<table class="table table-striped table-hover">
+    <thead class="table-dark">
+        <tr>
+            <th>Title</th>
+            <th>ISBN</th>
+            <th>Published Year</th>
+            <th>Author</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var book in Model)
+        {
+            <tr>
+                <td>@book.Title</td>
+                <td>@book.Isbn</td>
+                <td>@book.PublishedYear</td>
+                <td>
+                    @book.Author.FirstName
+                    @book.Author.LastName
+                </td>
+                <td>
+                    <a asp-action="Details"
+                       asp-route-id="@book.Id"
+                       class="btn btn-outline-primary btn-sm">
+                        Details
+                    </a>
+
+                    <a asp-controller="Borrowings"
+                       asp-action="Create"
+                       asp-route-bookId="@book.Id"
+                       class="btn btn-outline-success btn-sm">
+                        Borrow
+                    </a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
